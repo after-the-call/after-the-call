@@ -1,0 +1,10 @@
+{
+  "_說明": "聽眾回饋表單會送到這個 Google 表單。form_id 與 entry 代號從 Google 表單的「取得預先填入的連結」取得。form_id 留空時，回饋頁會顯示「準備中」。",
+  "form_id": "",
+  "entry": {
+    "message": "",
+    "topic": "",
+    "name": "",
+    "contact": ""
+  }
+}

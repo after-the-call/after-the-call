@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>聽眾回饋｜出勤之後</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=202612080240">
+</head>
+<body data-page="feedback" data-home="index.html">
+
+<main>
+  <section class="page-banner"><div class="bg"><img src="https://images.unsplash.com/photo-1769450447503-c31b1b2d88c2?auto=format&fit=crop&q=70&w=2000" alt="夜裡亮著燈的消防分隊"></div><div class="wrap"><p class="eyebrow">Feedback</p><h1>想跟我們說的話</h1></div></section>
+  <div class="wrap fb-wrap">
+    <div class="fb-side">
+      <p class="page-intro">聽完節目有想法、有想聽的主題，或想分享自己出勤後的經驗，都可以寫在這裡。署名或不署名都可以。</p>
+      <ul class="fb-notes">
+        <li><b>可以不署名</b>名字和聯絡方式都是選填。不填，我們就看不到你是誰。</li>
+        <li><b>我們會怎麼用</b>回饋只給團隊閱讀，用來改進節目。如果想在節目裡分享你的話，一定會先徵求你同意，而且只有留下聯絡方式時才能聯絡你。</li>
+        <li><b>現在很難受嗎？</b>這裡不是即時回覆的地方。需要有人陪你聊，請打 1925 安心專線（24 小時）。</li>
+      </ul>
+    </div>
+    <form class="fb-form" id="fb-form" novalidate>
+      <fieldset class="fb-topic">
+        <legend>想聊的是</legend>
+        <label><input type="radio" name="topic" value="對節目的想法" checked><span>對節目的想法</span></label>
+        <label><input type="radio" name="topic" value="想聽的主題或來賓"><span>想聽的主題或來賓</span></label>
+        <label><input type="radio" name="topic" value="我的出勤經驗"><span>我的出勤經驗</span></label>
+        <label><input type="radio" name="topic" value="對網站或計畫的建議"><span>對網站或計畫的建議</span></label>
+        <label><input type="radio" name="topic" value="其他"><span>其他</span></label>
+      </fieldset>
+      <label class="fb-field"><span>想說的話 <em>必填</em></span>
+        <textarea name="message" rows="8" maxlength="3000" required placeholder="寫多寫少都可以。"></textarea>
+        <small class="fb-count" aria-live="polite">0 / 3000</small>
+      </label>
+      <div class="fb-row">
+        <label class="fb-field"><span>怎麼稱呼你 <em class="opt">選填</em></span>
+          <input name="name" type="text" maxlength="60" placeholder="不填就是匿名" autocomplete="nickname"></label>
+        <label class="fb-field"><span>聯絡方式 <em class="opt">選填</em></span>
+          <input name="contact" type="text" maxlength="120" placeholder="Email 或 IG，想收到回覆再留" autocomplete="email"></label>
+      </div>
+      <div class="fb-actions">
+        <button class="btn primary" type="submit">送出回饋</button>
+        <p class="fb-msg" id="fb-msg" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </div>
+</main>
+
+<script src="data/episodes.js?v=202612080240"></script>
+<script src="assets/site.js?v=202612080240"></script>
+</body>
+</html>

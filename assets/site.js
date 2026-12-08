@@ -35,7 +35,7 @@
 
   /* ── 頁首與頁尾 ── */
   const logo='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 33c10-1.5 22-1.5 32 0" stroke="#C9BFB0" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M10 19h20v13H10z" fill="#26333F"/><path d="M7 20 20 9l13 11" fill="#1D2834"/><rect x="17" y="23" width="6" height="5" rx="1" fill="#F5B85C"/><circle cx="33" cy="9" r="3" fill="#D2622A"/></svg>';
-  const links=[['home',HOME,'首頁'],['notices','notices.html','公告'],['podcast','podcast.html','Podcast'],['updates','updates.html','最新動態'],['about','about.html','關於計畫']];
+  const links=[['home',HOME,'首頁'],['notices','notices.html','公告'],['podcast','podcast.html','Podcast'],['updates','updates.html','最新動態'],['about','about.html','關於計畫'],['feedback','feedback.html','聽眾回饋']];
   const cur=page==='episode'?'podcast':page==='notice'?'notices':page==='update'?'updates':page;
   const head=document.createElement('header');head.className='site-head';
   head.innerHTML=`<div class="wrap"><a class="brand" href="${HOME}">${logo}<span><b>出勤之後</b><small>After the Call</small></span></a>
@@ -190,6 +190,33 @@
     }
   }).catch(()=>{if(ud)ud.innerHTML='<div class="wrap nd-empty"><p>讀取失敗，請重新整理。</p></div>'});
 
+
+  /* ── 聽眾回饋：送到 Google 表單（設定在 data/feedback.json） ── */
+  (function(){
+    const form=$('#fb-form');if(!form)return;
+    const msg=$('#fb-msg'),btn=form.querySelector('button[type=submit]'),ta=form.message,cnt=form.querySelector('.fb-count');
+    const say=(t,err)=>{msg.textContent=t;msg.classList.toggle('err',!!err)};
+    ta.addEventListener('input',()=>{cnt.textContent=ta.value.length+' / 3000'});
+    let cfg=null;
+    fetch('data/feedback.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{cfg=c;if(!c.form_id){btn.disabled=true;say('回饋功能準備中，很快就能使用。')}}).catch(()=>{});
+    form.addEventListener('submit',async e=>{
+      e.preventDefault();
+      if(!ta.value.trim()){say('請先寫下想說的話。',true);ta.focus();return}
+      if(!cfg||!cfg.form_id){say('回饋功能準備中，很快就能使用。',true);return}
+      const fd=new URLSearchParams(),en=cfg.entry||{};
+      const put=(k,v)=>{if(en[k])fd.append('entry.'+en[k],v)};
+      put('message',ta.value.trim());put('topic',(form.querySelector('input[name=topic]:checked')||{}).value||'');
+      put('name',form.name.value.trim()||'（匿名）');put('contact',form.contact.value.trim());
+      btn.disabled=true;say('傳送中…');
+      try{
+        await fetch('https://docs.google.com/forms/d/e/'+encodeURIComponent(cfg.form_id)+'/formResponse',{method:'POST',mode:'no-cors',body:fd});
+        const done=document.createElement('div');done.className='fb-done';done.setAttribute('role','status');
+        done.innerHTML='<h2>收到了，謝謝你。</h2><p>你寫的每一句話，團隊都會讀。</p><p>如果現在很難受，請打 1925 安心專線，24 小時都有人接。</p><a class="btn outline" href="podcast.html">回去聽節目</a>';
+        form.replaceWith(done);done.scrollIntoView({block:'center',behavior:'smooth'});
+      }catch(err){btn.disabled=false;say('沒有送出去，可能是網路不穩，請再試一次。',true)}
+    });
+  })();
+
   /* ── Podcast 資料 ── */
   const podcast=window.PODCAST||{episodes:[]};
   let episodes=podcast.episodes.slice();
@@ -303,7 +330,7 @@
         <div style="min-width:0"><p class="meta">${esc(podcast.show||'')} · ${esc(e.date)} · ${mins(e.duration)}</p><div class="text">${esc(body)}</div>
           <nav class="ep-nav" aria-label="上下集">${prev?`<a href="${epURL(prev)}"><p class="k">← 上一集</p><p class="t">${esc(prev.title)}</p></a>`:'<span></span>'}${next?`<a class="next" href="${epURL(next)}"><p class="k">下一集 →</p><p class="t">${esc(next.title)}</p></a>`:''}</nav></div>
         <aside class="ep-side"><div class="box"><h3>也可以在這些地方收聽</h3><div class="platforms">${(podcast.platforms||[]).map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join('')}<a href="${esc(e.link)}" target="_blank" rel="noopener">這一集的 Firstory 頁面</a></div></div>
-          <div class="box"><h3>聽完想聊聊？</h3><p style="font-size:.95rem">1925 安心專線 24 小時都有人接。</p></div></aside>
+          <div class="box"><h3>聽完想說些什麼？</h3><p style="font-size:.95rem">歡迎<a href="feedback.html">留言給我們</a>，可以不署名。需要有人陪你聊，1925 安心專線 24 小時都有人接。</p></div></aside>
       </div></div>`;
     coverFallback(root);
     const bp=root.querySelector('.big-player');bindControls(bp);
