@@ -191,30 +191,71 @@
   }).catch(()=>{if(ud)ud.innerHTML='<div class="wrap nd-empty"><p>讀取失敗，請重新整理。</p></div>'});
 
 
-  /* ── 聽眾回饋：送到 Google 表單（設定在 data/feedback.json） ── */
+  /* ── 聽眾留言：送到 Google 表單，留言板讀試算表發布的 CSV（設定在 data/feedback.json） ── */
+  const FB=(function(){
+    const cfgP=fetch('data/feedback.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>({}));
+    let boardP=null;
+    function parseCSV(t){const rows=[];let row=[],f='',q=false;
+      for(let i=0;i<t.length;i++){const c=t[i];
+        if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+        else if(c==='"')q=true;else if(c===','){row.push(f);f=''}
+        else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}
+        else f+=c}
+      if(f!==''||row.length){row.push(f);rows.push(row)}return rows}
+    const PK='atc-notes-pending';
+    const pending=()=>{try{return JSON.parse(localStorage.getItem(PK)||'[]').filter(p=>Date.now()-p.ts<864e5)}catch(e){return[]}};
+    function load(){
+      if(!boardP)boardP=cfgP.then(c=>c.board_csv?fetch(c.board_csv,{cache:'no-store'}).then(r=>{if(!r.ok)throw r.status;return r.text()}):'').then(t=>{
+        const rows=parseCSV(t||'');const head=(rows.shift()||[]).map(h=>h.trim());
+        const list=rows.filter(r=>r.some(v=>v.trim())).map(r=>{const o={};head.forEach((h,i)=>o[h]=(r[i]||'').trim());return o}).filter(o=>o.message);
+        const left=pending().filter(p=>!list.some(o=>o.message===p.message&&(o.from||'feedback')===p.from));
+        try{localStorage.setItem(PK,JSON.stringify(left))}catch(e){}
+        return left.map(p=>Object.assign({mine:true},p)).concat(list);
+      });
+      return boardP}
+    const hash=s=>{let h=0;for(const ch of s)h=(h*31+ch.codePointAt(0))|0;return Math.abs(h)};
+    const anon=n=>!n||/^（?匿名）?$/.test(n);
+    function note(o,opt){opt=opt||{};const h=hash(o.message+o.date);
+      const ep=(o.from&&o.from!=='feedback'&&opt.showEp)?episodes.find(e=>e.id===o.from):null;
+      return `<article class="note c${h%4}" style="--tilt:${(h%5)-2}deg">
+        <p class="note-text">${esc(o.message)}</p>
+        <p class="note-meta"><span class="who">${anon(o.name)?'匿名':esc(o.name)}</span>${o.mine?'<span>剛剛貼上</span>':o.date?`<span>${esc(o.date.slice(0,10))}</span>`:''}</p>
+        ${o.topic&&opt.showTopic?`<span class="note-tag">${esc(o.topic)}</span>`:''}${ep?`<a class="note-tag ep" href="episode.html#${esc(ep.id)}">${esc(ep.no||'單集')} 留言</a>`:''}
+        ${o.reply?`<div class="note-reply"><b>團隊回覆</b><p>${esc(o.reply)}</p></div>`:''}</article>`}
+    function board(el,filter,opt){
+      const more=opt.more,per=opt.per||24;let shown=per,list=[];
+      const draw=()=>{if(!list.length){el.innerHTML=`<p class="board-empty">${opt.empty||'還沒有留言。'}</p>`;if(more)more.hidden=true;return}
+        el.innerHTML=list.slice(0,shown).map(o=>note(o,opt)).join('');if(more)more.hidden=shown>=list.length;if(opt.count)opt.count.textContent=list.length+' 張便利貼'};
+      if(more)more.addEventListener('click',()=>{shown+=per;draw()});
+      const run=()=>load().then(all=>{list=all.filter(filter);draw()}).catch(()=>{el.innerHTML='<p class="board-empty">留言暫時讀不到，請稍後重新整理。</p>'});
+      run();return ()=>{boardP=null;run()}}
+    async function send(f){const c=await cfgP;if(!c.form_id)throw new Error('cfg');
+      const fd=new URLSearchParams(),en=c.entry||{};const put=(k,v)=>{if(en[k])fd.append('entry.'+en[k],v)};
+      put('message',f.message);put('topic',f.topic||'');put('name',f.name||'（匿名）');put('contact',f.contact||'');put('from',f.from);
+      await fetch('https://docs.google.com/forms/d/e/'+encodeURIComponent(c.form_id)+'/formResponse',{method:'POST',mode:'no-cors',body:fd});
+      if(f.from!=='private'){const p=pending();p.unshift({message:f.message,topic:f.topic||'',name:f.name||'',from:f.from,date:'',ts:Date.now()});try{localStorage.setItem(PK,JSON.stringify(p))}catch(e){}}}
+    /* 共用：留言表單 */
+    function bindForm(form,getFrom,done){
+      const msg=form.querySelector('.fb-msg'),btn=form.querySelector('button[type=submit]'),ta=form.message,cnt=form.querySelector('.fb-count'),max=ta.maxLength;
+      const say=(t,err)=>{msg.textContent=t;msg.classList.toggle('err',!!err)};
+      if(cnt)ta.addEventListener('input',()=>{cnt.textContent=ta.value.length+' / '+max});
+      cfgP.then(c=>{if(!c.form_id){btn.disabled=true;say('留言功能準備中，很快就能使用。')}});
+      form.addEventListener('submit',async e=>{e.preventDefault();
+        const text=ta.value.trim();if(!text){say('請先寫下想說的話。',true);ta.focus();return}
+        const priv=form.private&&form.private.checked;const t=form.querySelector('input[name=topic]:checked');
+        btn.disabled=true;say('傳送中…');
+        try{await send({message:text,topic:t?t.value:'單集留言',name:form.name.value.trim(),contact:form.contact?form.contact.value.trim():'',from:priv?'private':getFrom()});
+          form.reset();if(cnt)cnt.textContent='0 / '+max;btn.disabled=false;
+          say(priv?'收到了，謝謝你。這張只有團隊會看到。':'貼上了，謝謝你。團隊回覆後會出現在你的便利貼下面。');done&&done()}
+        catch(err){btn.disabled=false;say('沒有送出去，可能是網路不穩，請再試一次。',true)}})}
+    return {board,bindForm};
+  })();
+
+  /* 聽眾回饋頁：表單＋便利貼留言板 */
   (function(){
-    const form=$('#fb-form');if(!form)return;
-    const msg=$('#fb-msg'),btn=form.querySelector('button[type=submit]'),ta=form.message,cnt=form.querySelector('.fb-count');
-    const say=(t,err)=>{msg.textContent=t;msg.classList.toggle('err',!!err)};
-    ta.addEventListener('input',()=>{cnt.textContent=ta.value.length+' / 3000'});
-    let cfg=null;
-    fetch('data/feedback.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{cfg=c;if(!c.form_id){btn.disabled=true;say('回饋功能準備中，很快就能使用。')}}).catch(()=>{});
-    form.addEventListener('submit',async e=>{
-      e.preventDefault();
-      if(!ta.value.trim()){say('請先寫下想說的話。',true);ta.focus();return}
-      if(!cfg||!cfg.form_id){say('回饋功能準備中，很快就能使用。',true);return}
-      const fd=new URLSearchParams(),en=cfg.entry||{};
-      const put=(k,v)=>{if(en[k])fd.append('entry.'+en[k],v)};
-      put('message',ta.value.trim());put('topic',(form.querySelector('input[name=topic]:checked')||{}).value||'');
-      put('name',form.name.value.trim()||'（匿名）');put('contact',form.contact.value.trim());
-      btn.disabled=true;say('傳送中…');
-      try{
-        await fetch('https://docs.google.com/forms/d/e/'+encodeURIComponent(cfg.form_id)+'/formResponse',{method:'POST',mode:'no-cors',body:fd});
-        const done=document.createElement('div');done.className='fb-done';done.setAttribute('role','status');
-        done.innerHTML='<h2>收到了，謝謝你。</h2><p>你寫的每一句話，團隊都會讀。</p><p>如果現在很難受，請打 1925 安心專線，24 小時都有人接。</p><a class="btn outline" href="podcast.html">回去聽節目</a>';
-        form.replaceWith(done);done.scrollIntoView({block:'center',behavior:'smooth'});
-      }catch(err){btn.disabled=false;say('沒有送出去，可能是網路不穩，請再試一次。',true)}
-    });
+    const el=$('#board');if(!el)return;
+    const refresh=FB.board(el,()=>true,{more:$('#board-more'),count:$('#board-count'),showEp:true,showTopic:true,empty:'還沒有人留言，你可以貼第一張。'});
+    const form=$('#fb-form');if(form)FB.bindForm(form,()=>'feedback',()=>{refresh();el.scrollIntoView({behavior:'smooth',block:'start'})});
   })();
 
   /* ── Podcast 資料 ── */
@@ -330,9 +371,24 @@
         <div style="min-width:0"><p class="meta">${esc(podcast.show||'')} · ${esc(e.date)} · ${mins(e.duration)}</p><div class="text">${esc(body)}</div>
           <nav class="ep-nav" aria-label="上下集">${prev?`<a href="${epURL(prev)}"><p class="k">← 上一集</p><p class="t">${esc(prev.title)}</p></a>`:'<span></span>'}${next?`<a class="next" href="${epURL(next)}"><p class="k">下一集 →</p><p class="t">${esc(next.title)}</p></a>`:''}</nav></div>
         <aside class="ep-side"><div class="box"><h3>也可以在這些地方收聽</h3><div class="platforms">${(podcast.platforms||[]).map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join('')}<a href="${esc(e.link)}" target="_blank" rel="noopener">這一集的 Firstory 頁面</a></div></div>
-          <div class="box"><h3>聽完想說些什麼？</h3><p style="font-size:.95rem">歡迎<a href="feedback.html">留言給我們</a>，可以不署名。需要有人陪你聊，1925 安心專線 24 小時都有人接。</p></div></aside>
-      </div></div>`;
+          <div class="box"><h3>聽完想說些什麼？</h3><p style="font-size:.95rem">歡迎在<a href="#epc-h" data-jump>下方留言</a>，可以不署名。需要有人陪你聊，1925 安心專線 24 小時都有人接。</p></div></aside>
+      </div></div>
+      <section class="wrap ep-comments" aria-labelledby="epc-h">
+        <div class="board-head"><h2 id="epc-h">聽眾留言</h2><p class="board-sub">聽完這一集，有什麼想說的？可以匿名，也可以留下稱呼，團隊會回覆你。</p></div>
+        <form class="fb-form epc-form" novalidate>
+          <label class="fb-field"><span>想說的話 <em>必填</em></span><textarea name="message" rows="4" maxlength="1000" required placeholder="寫多寫少都可以。"></textarea><small class="fb-count" aria-live="polite">0 / 1000</small></label>
+          <div class="epc-row"><label class="fb-field"><span>怎麼稱呼你 <em class="opt">選填</em></span><input name="name" type="text" maxlength="30" placeholder="不填就是匿名" autocomplete="nickname"></label>
+            <div class="fb-actions"><button class="btn primary" type="submit">送出留言</button></div></div>
+          <p class="fb-msg" role="status" aria-live="polite"></p>
+        </form>
+        <div class="board board-sm" data-epc></div>
+        <div class="board-more"><button class="btn outline" type="button" data-epc-more hidden>看更多留言</button></div>
+      </section>`;
     coverFallback(root);
+    {const b=root.querySelector('[data-epc]'),f=root.querySelector('.epc-form'),eid=e.id;
+     const refresh=FB.board(b,o=>o.from===eid,{more:root.querySelector('[data-epc-more]'),per:12,empty:'還沒有人留言，你可以當第一個。'});
+     FB.bindForm(f,()=>eid,refresh);
+     const j=root.querySelector('[data-jump]');if(j)j.addEventListener('click',ev=>{ev.preventDefault();root.querySelector('.ep-comments').scrollIntoView({behavior:'smooth'})})}
     const bp=root.querySelector('.big-player');bindControls(bp);
     if(current!==i){current=-1;audio.pause();audio.removeAttribute('src')}
     const s=saved();if(s&&s.id===e.id&&s.t>5){load(i,s.t,false);msg('上次聽到 '+fmt(s.t)+'，按播放就能接著聽。')}

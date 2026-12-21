@@ -1,11 +1,13 @@
 {
-  "_說明": "聽眾回饋表單會送到這個 Google 表單。form_id 與 entry 代號從 Google 表單的「取得預先填入的連結」取得。form_id 留空時，回饋頁會顯示「準備中」。",
+  "_說明": "留言送到 Google 表單「出勤之後｜聽眾回饋」，回覆存在試算表「出勤之後回饋」。網站讀取試算表「網站顯示」分頁發布的 CSV（board_csv）。團隊在「表單回覆 1」分頁：H 欄寫團隊回覆、G 欄勾選＝隱藏該則。",
   "form_id": "1FAIpQLSdZ-dfAZGvlhF-xN_lFK9pT3Z1IXP1R0B1-eKPZ7OnBSH2-Zw",
   "entry": {
     "message": "1034616532",
     "topic": "1979066379",
     "name": "1951383408",
-    "contact": "849275606"
+    "contact": "849275606",
+    "from": "1984400833"
   },
-  "_編輯網址": "https://docs.google.com/forms/d/1lX2UqQMOYTRqI7cY0KwBoKuNg2Iqh69VVHj8kjiSLHc/edit"
+  "_編輯網址": "https://docs.google.com/forms/d/1lX2UqQMOYTRqI7cY0KwBoKuNg2Iqh69VVHj8kjiSLHc/edit",
+  "board_csv": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRQ4qSzr3-2UJYT19qei9H5otva6lUb9YJ24iJnXiL_HGsHeLwY64sa9o9vdTCtfEG36B6UMLfifWqn/pub?gid=474599629&single=true&output=csv"
 }
