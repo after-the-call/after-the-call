@@ -11,7 +11,7 @@
   "_編輯網址": "https://docs.google.com/forms/d/1lX2UqQMOYTRqI7cY0KwBoKuNg2Iqh69VVHj8kjiSLHc/edit",
   "board_csv": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRQ4qSzr3-2UJYT19qei9H5otva6lUb9YJ24iJnXiL_HGsHeLwY64sa9o9vdTCtfEG36B6UMLfifWqn/pub?gid=474599629&single=true&output=csv",
   "support_url": "https://www.ems-ohs.org/support/peer",
-  "support_name": "同儕支持員",
+  "support_name": "學會的匿名協助管道",
   "_支援網站": "support_url＝支援網站網址；support_button＝留言板按鈕文字；support_name＝單集留言區那句「或前往…」的文字。留空 support_url 則只顯示專線。",
-  "support_button": "找同儕支持員聊聊"
+  "support_button": "匿名尋求協助"
 }
