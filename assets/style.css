@@ -538,3 +538,5 @@ figcaption{font-size:.85rem;color:var(--mute);margin-top:8px}
 .help-points{list-style:none;margin:18px 0 4px;padding:16px 0 0;border-top:1px solid rgba(255,255,255,.15);display:grid;gap:12px;font-size:.92rem}
 .help-points li{color:var(--on-deep);opacity:.85;line-height:1.7}
 .help-points b{display:block;color:#F6B48C;font-size:1rem;opacity:1}
+.help-kicker{font-size:.8rem!important;font-weight:700;letter-spacing:.08em;color:#F6B48C!important;opacity:1!important;margin:0 0 6px!important}
+.help-card .help-lead{font-size:1rem;font-weight:500;opacity:1;line-height:1.75;margin-top:10px}
