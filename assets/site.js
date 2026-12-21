@@ -251,7 +251,7 @@
           say(priv?'收到了，謝謝你。這張只有團隊會看到。':'貼上了，謝謝你。團隊回覆後會出現在你的便利貼下面。');done&&done()}
         catch(err){btn.disabled=false;say('沒有送出去，可能是網路不穩，請再試一次。',true)}})}
     /* 支援網站按鈕：網址設定在 data/feedback.json 的 support_url、support_name */
-    const help=(root)=>cfgP.then(c=>{if(!c.support_url)return;root.querySelectorAll('#help-site,[data-help-site]').forEach(a=>{a.href=c.support_url;if(c.support_name)a.textContent=a.id==='help-site'?'前往'+c.support_name:c.support_name;a.hidden=false});root.querySelectorAll('[data-help-wrap]').forEach(w=>w.hidden=false)});
+    const help=(root)=>cfgP.then(c=>{if(!c.support_url)return;root.querySelectorAll('#help-site,[data-help-site]').forEach(a=>{a.href=c.support_url;if(a.id==='help-site')a.textContent=c.support_button||('前往'+(c.support_name||'支援網站'));else if(c.support_name)a.textContent=c.support_name;a.hidden=false});root.querySelectorAll('[data-help-wrap]').forEach(w=>w.hidden=false)});
     help(document);
     return {board,bindForm,help};
   })();
@@ -380,7 +380,7 @@
       </div></div>
       <section class="wrap ep-comments" aria-labelledby="epc-h">
         <div class="board-head"><h2 id="epc-h">聽眾留言</h2><p class="board-sub">聽完這一集，有什麼想說的？可以匿名，也可以留下稱呼，團隊會回覆你。</p></div>
-        <p class="epc-help">想聊這一集以外的事，歡迎到<a href="feedback.html">留言板</a>。需要有人幫忙，請打 <a href="tel:1925">1925</a> 安心專線<span data-help-wrap hidden>，或前往<a data-help-site href="#" target="_blank" rel="noopener">支援網站</a></span>。</p>
+        <p class="epc-help">想聊這一集以外的事，歡迎到<a href="feedback.html">留言板</a>。需要有人幫忙，請打 <a href="tel:1925">1925</a> 安心專線<span data-help-wrap hidden>，或找<a data-help-site href="#" target="_blank" rel="noopener">支援網站</a></span>。</p>
         <form class="fb-form epc-form" novalidate>
           <label class="fb-field"><span>想說的話 <em>必填</em></span><textarea name="message" rows="4" maxlength="1000" required placeholder="寫多寫少都可以。"></textarea><small class="fb-count" aria-live="polite">0 / 1000</small></label>
           <div class="epc-row"><label class="fb-field"><span>怎麼稱呼你 <em class="opt">選填</em></span><input name="name" type="text" maxlength="30" placeholder="不填就是匿名" autocomplete="nickname"></label>
