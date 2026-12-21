@@ -35,7 +35,7 @@
 
   /* ── 頁首與頁尾 ── */
   const logo='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 33c10-1.5 22-1.5 32 0" stroke="#C9BFB0" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M10 19h20v13H10z" fill="#26333F"/><path d="M7 20 20 9l13 11" fill="#1D2834"/><rect x="17" y="23" width="6" height="5" rx="1" fill="#F5B85C"/><circle cx="33" cy="9" r="3" fill="#D2622A"/></svg>';
-  const links=[['home',HOME,'首頁'],['notices','notices.html','公告'],['podcast','podcast.html','Podcast'],['updates','updates.html','最新動態'],['about','about.html','關於計畫'],['feedback','feedback.html','聽眾回饋']];
+  const links=[['home',HOME,'首頁'],['notices','notices.html','公告'],['podcast','podcast.html','Podcast'],['updates','updates.html','最新動態'],['about','about.html','關於計畫'],['feedback','feedback.html','留言板']];
   const cur=page==='episode'?'podcast':page==='notice'?'notices':page==='update'?'updates':page;
   const head=document.createElement('header');head.className='site-head';
   head.innerHTML=`<div class="wrap"><a class="brand" href="${HOME}">${logo}<span><b>出勤之後</b><small>After the Call</small></span></a>
@@ -250,13 +250,16 @@
           form.reset();if(cnt)cnt.textContent='0 / '+max;btn.disabled=false;
           say(priv?'收到了，謝謝你。這張只有團隊會看到。':'貼上了，謝謝你。團隊回覆後會出現在你的便利貼下面。');done&&done()}
         catch(err){btn.disabled=false;say('沒有送出去，可能是網路不穩，請再試一次。',true)}})}
-    return {board,bindForm};
+    /* 支援網站按鈕：網址設定在 data/feedback.json 的 support_url、support_name */
+    const help=(root)=>cfgP.then(c=>{if(!c.support_url)return;root.querySelectorAll('#help-site,[data-help-site]').forEach(a=>{a.href=c.support_url;if(c.support_name)a.textContent=a.id==='help-site'?'前往'+c.support_name:c.support_name;a.hidden=false});root.querySelectorAll('[data-help-wrap]').forEach(w=>w.hidden=false)});
+    help(document);
+    return {board,bindForm,help};
   })();
 
   /* 聽眾回饋頁：表單＋便利貼留言板 */
   (function(){
     const el=$('#board');if(!el)return;
-    const refresh=FB.board(el,()=>true,{more:$('#board-more'),count:$('#board-count'),showEp:true,showTopic:true,empty:'還沒有人留言，你可以貼第一張。'});
+    const refresh=FB.board(el,o=>!o.from||o.from==='feedback',{more:$('#board-more'),count:$('#board-count'),showTopic:true,empty:'還沒有人留言，你可以貼第一張。'});
     const form=$('#fb-form');if(form)FB.bindForm(form,()=>'feedback',()=>{refresh();el.scrollIntoView({behavior:'smooth',block:'start'})});
   })();
 
@@ -377,6 +380,7 @@
       </div></div>
       <section class="wrap ep-comments" aria-labelledby="epc-h">
         <div class="board-head"><h2 id="epc-h">聽眾留言</h2><p class="board-sub">聽完這一集，有什麼想說的？可以匿名，也可以留下稱呼，團隊會回覆你。</p></div>
+        <p class="epc-help">想聊這一集以外的事，歡迎到<a href="feedback.html">留言板</a>。需要有人幫忙，請打 <a href="tel:1925">1925</a> 安心專線<span data-help-wrap hidden>，或前往<a data-help-site href="#" target="_blank" rel="noopener">支援網站</a></span>。</p>
         <form class="fb-form epc-form" novalidate>
           <label class="fb-field"><span>想說的話 <em>必填</em></span><textarea name="message" rows="4" maxlength="1000" required placeholder="寫多寫少都可以。"></textarea><small class="fb-count" aria-live="polite">0 / 1000</small></label>
           <div class="epc-row"><label class="fb-field"><span>怎麼稱呼你 <em class="opt">選填</em></span><input name="name" type="text" maxlength="30" placeholder="不填就是匿名" autocomplete="nickname"></label>
@@ -390,7 +394,7 @@
     {const b=root.querySelector('[data-epc]'),f=root.querySelector('.epc-form'),eid=e.id;
      const refresh=FB.board(b,o=>o.from===eid,{more:root.querySelector('[data-epc-more]'),per:12,empty:'還沒有人留言，你可以當第一個。'});
      FB.bindForm(f,()=>eid,refresh);
-     const j=root.querySelector('[data-jump]');if(j)j.addEventListener('click',ev=>{ev.preventDefault();root.querySelector('.ep-comments').scrollIntoView({behavior:'smooth'})})}
+     FB.help(root);const j=root.querySelector('[data-jump]');if(j)j.addEventListener('click',ev=>{ev.preventDefault();root.querySelector('.ep-comments').scrollIntoView({behavior:'smooth'})})}
     const bp=root.querySelector('.big-player');bindControls(bp);
     if(current!==i){current=-1;audio.pause();audio.removeAttribute('src')}
     const s=saved();if(s&&s.id===e.id&&s.t>5){load(i,s.t,false);msg('上次聽到 '+fmt(s.t)+'，按播放就能接著聽。')}

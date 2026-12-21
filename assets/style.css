@@ -525,3 +525,12 @@ figcaption{font-size:.85rem;color:var(--mute);margin-top:8px}
 .board-sm{column-width:220px}
 @media (max-width:640px){.epc-row{grid-template-columns:minmax(0,1fr)}.board{column-width:auto;column-count:1}.note{--w:92%}.note-reply{margin-right:-14px}.board-sec{margin-top:56px}}
 @media (prefers-reduced-motion:reduce){.note,.note:hover{transition:none}}
+/* 需要幫忙：支援管道 */
+.help-card{margin-top:32px;background:var(--deep);color:var(--on-deep);padding:28px 26px}
+.help-card h2{font-size:1.25rem;font-weight:900}
+.help-card p{color:var(--on-deep);opacity:.85;font-size:.95rem;margin-top:8px}
+.help-card .help-site{margin-top:18px}
+.help-card .help-site[hidden]{display:none}
+.help-lines{list-style:none;margin:20px 0 0;padding:16px 0 0;border-top:1px solid rgba(255,255,255,.15);display:grid;gap:6px;font-size:.92rem}
+.help-lines a{color:#F6B48C;font-weight:900;font-size:1.15rem;margin-right:10px;text-decoration:none}
+.epc-help{color:var(--sub);font-size:.92rem;margin:-20px 0 28px}

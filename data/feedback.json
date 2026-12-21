@@ -9,5 +9,8 @@
     "from": "1984400833"
   },
   "_編輯網址": "https://docs.google.com/forms/d/1lX2UqQMOYTRqI7cY0KwBoKuNg2Iqh69VVHj8kjiSLHc/edit",
-  "board_csv": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRQ4qSzr3-2UJYT19qei9H5otva6lUb9YJ24iJnXiL_HGsHeLwY64sa9o9vdTCtfEG36B6UMLfifWqn/pub?gid=474599629&single=true&output=csv"
+  "board_csv": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRQ4qSzr3-2UJYT19qei9H5otva6lUb9YJ24iJnXiL_HGsHeLwY64sa9o9vdTCtfEG36B6UMLfifWqn/pub?gid=474599629&single=true&output=csv",
+  "support_url": "",
+  "support_name": "",
+  "_支援網站": "support_url 填上支援網站網址、support_name 填網站名稱，留言板和單集留言區就會出現前往按鈕；留空則只顯示專線。"
 }
