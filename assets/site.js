@@ -260,7 +260,8 @@
   (function(){
     const el=$('#board');if(!el)return;
     const refresh=FB.board(el,o=>!o.from||o.from==='feedback',{more:$('#board-more'),count:$('#board-count'),showTopic:true,empty:'還沒有人留言，你可以貼第一張。'});
-    const form=$('#fb-form');if(form)FB.bindForm(form,()=>'feedback',()=>{refresh();el.scrollIntoView({behavior:'smooth',block:'start'})});
+    const form=$('#fb-form');if(form)FB.bindForm(form,()=>'feedback',()=>{refresh();setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),1200)});
+    document.querySelectorAll('.wall-jump a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=$(a.getAttribute('href'));t.scrollIntoView({behavior:'smooth',block:'start'});if(a.getAttribute('href')==='#write')setTimeout(()=>t.querySelector('textarea').focus({preventScroll:true}),600)}));
   })();
 
   /* ── Podcast 資料 ── */

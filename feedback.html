@@ -7,21 +7,53 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=202612211825">
+<link rel="stylesheet" href="assets/style.css?v=202612211900">
 </head>
 <body data-page="feedback" data-home="index.html">
 
 <main>
   <section class="page-banner"><div class="bg"><img src="https://images.unsplash.com/photo-1769450447503-c31b1b2d88c2?auto=format&fit=crop&q=70&w=2000" alt="夜裡亮著燈的消防分隊"></div><div class="wrap"><p class="eyebrow">Message Board</p><h1>關於第一線的心理健康，你想說的話</h1></div></section>
-  <div class="wrap fb-wrap">
-    <div class="fb-side">
-      <p class="page-intro">不管你是警察、消防、救護同仁，是同仁的家人，或只是關心這件事的人，都可以在這裡貼一張便利貼。署名或不署名都可以，團隊會在便利貼下面回覆你。</p>
-      <ul class="fb-notes">
-        <li><b>留言會公開在留言板</b>送出後幾分鐘內就會出現在下面。聯絡方式不會公開。</li>
-        <li><b>只想讓團隊看到？</b>勾選「只給團隊看」，這張便利貼就不會貼上留言板。</li>
-        <li><b>想聊某一集？</b>對單集的想法，請到<a href="podcast.html">那一集的頁面</a>下方留言。</li>
-      </ul>
-      <div class="help-card" id="help-card">
+  <div class="wall">
+  <div class="wrap">
+    <div class="wall-top">
+      <p class="wall-intro">警察、消防、救護同仁，同仁的家人，或關心這件事的你，都可以在這裡貼一張便利貼。署名或不署名都可以，團隊會在便利貼下面回覆你。</p>
+      <div class="wall-jump"><a class="btn primary" href="#write">我也要貼一張</a><a class="btn outline" href="#help-card">第一線匿名談話管道</a></div>
+    </div>
+    <section class="board-sec" aria-labelledby="board-h">
+      <h2 id="board-h" class="sr-only">留言板</h2>
+      <p class="board-count" id="board-count"></p>
+      <div class="board" id="board"><p class="board-empty">留言載入中…</p></div>
+      <div class="board-more"><button class="btn outline" type="button" id="board-more" hidden>看更多留言</button></div>
+    </section>
+
+    <section class="wall-bottom" id="write" aria-label="寫一張便利貼">
+      <form class="compose" id="fb-form" novalidate>
+        <p class="compose-title">換你貼一張</p>
+        <fieldset class="compose-topic">
+          <legend class="sr-only">想聊的是</legend>
+          <label><input type="radio" name="topic" value="想對第一線說的話" checked><span>想對第一線說的話</span></label>
+          <label><input type="radio" name="topic" value="我的出勤經驗"><span>我的出勤經驗</span></label>
+          <label><input type="radio" name="topic" value="身為家人的心聲"><span>身為家人的心聲</span></label>
+          <label><input type="radio" name="topic" value="對心理健康議題的看法"><span>對心理健康議題的看法</span></label>
+          <label><input type="radio" name="topic" value="其他"><span>其他</span></label>
+        </fieldset>
+        <label class="compose-text"><span class="sr-only">想說的話</span>
+          <textarea name="message" rows="6" maxlength="1000" required placeholder="寫下你想說的話，寫多寫少都可以…"></textarea></label>
+        <small class="fb-count" aria-live="polite">0 / 1000</small>
+        <label class="compose-sign"><span>—</span><input name="name" type="text" maxlength="30" placeholder="署名（不寫就是匿名）" autocomplete="nickname"></label>
+        <details class="compose-more">
+          <summary>想私下收到回覆？</summary>
+          <label class="compose-line"><input name="contact" type="text" maxlength="120" placeholder="留 Email 或 IG（不會公開）" autocomplete="email"></label>
+          <label class="fb-check"><input type="checkbox" name="private"><span>只給團隊看，不要貼上留言板</span></label>
+        </details>
+        <div class="compose-actions">
+          <button class="btn primary" type="submit">貼上去</button>
+          <p class="fb-msg" id="fb-msg" role="status" aria-live="polite"></p>
+        </div>
+        <p class="compose-foot">便利貼會公開在留言板上，聯絡方式不會公開。想聊某一集，請到<a href="podcast.html">那一集的頁面</a>下方留言。</p>
+      </form>
+
+      <aside class="help-card" id="help-card">
         <p class="help-kicker">給警察、消防與救護同仁</p>
         <h2>第一線專屬的匿名談話管道</h2>
         <p class="help-lead">出勤帶回來的事，不一定要自己扛。透過學會的匿名管道，學會可以為你轉介心理師，找個懂第一線的人聊一聊。</p>
@@ -32,42 +64,13 @@
           <li><b>只有你和心理師知道</b>真正知道你狀況的，只有你自己和心理師。</li>
         </ul>
         <a class="btn primary help-site" id="help-site" href="https://www.ems-ohs.org/support/peer" target="_blank" rel="noopener">匿名找人聊聊</a>
-      </div>
-    </div>
-    <form class="fb-form" id="fb-form" novalidate>
-      <fieldset class="fb-topic">
-        <legend>想聊的是</legend>
-        <label><input type="radio" name="topic" value="想對第一線說的話" checked><span>想對第一線說的話</span></label>
-        <label><input type="radio" name="topic" value="我的出勤經驗"><span>我的出勤經驗</span></label>
-        <label><input type="radio" name="topic" value="身為家人的心聲"><span>身為家人的心聲</span></label>
-        <label><input type="radio" name="topic" value="對心理健康議題的看法"><span>對心理健康議題的看法</span></label>
-        <label><input type="radio" name="topic" value="其他"><span>其他</span></label>
-      </fieldset>
-      <label class="fb-field"><span>想說的話 <em>必填</em></span>
-        <textarea name="message" rows="6" maxlength="1000" required placeholder="寫多寫少都可以。"></textarea>
-        <small class="fb-count" aria-live="polite">0 / 1000</small>
-      </label>
-      <div class="fb-row">
-        <label class="fb-field"><span>怎麼稱呼你 <em class="opt">選填</em></span>
-          <input name="name" type="text" maxlength="30" placeholder="不填就是匿名" autocomplete="nickname"></label>
-        <label class="fb-field"><span>聯絡方式 <em class="opt">選填，不公開</em></span>
-          <input name="contact" type="text" maxlength="120" placeholder="Email 或 IG，想私下收到回覆再留" autocomplete="email"></label>
-      </div>
-      <label class="fb-check"><input type="checkbox" name="private"><span>只給團隊看，不要貼上留言板</span></label>
-      <div class="fb-actions">
-        <button class="btn primary" type="submit">貼上便利貼</button>
-        <p class="fb-msg" id="fb-msg" role="status" aria-live="polite"></p>
-      </div>
-    </form>
+      </aside>
+    </section>
   </div>
-  <section class="wrap board-sec" aria-labelledby="board-h">
-    <div class="board-head"><h2 id="board-h">留言板</h2><p class="board-sub" id="board-count"></p></div>
-    <div class="board" id="board" data-from="all"><p class="board-empty">留言載入中…</p></div>
-    <div class="board-more"><button class="btn outline" type="button" id="board-more" hidden>看更多留言</button></div>
-  </section>
+  </div>
 </main>
 
-<script src="data/episodes.js?v=202612211825"></script>
-<script src="assets/site.js?v=202612211825"></script>
+<script src="data/episodes.js?v=202612211900"></script>
+<script src="assets/site.js?v=202612211900"></script>
 </body>
 </html>

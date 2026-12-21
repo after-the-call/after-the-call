@@ -540,3 +540,59 @@ figcaption{font-size:.85rem;color:var(--mute);margin-top:8px}
 .help-points b{display:block;color:#F6B48C;font-size:1rem;opacity:1}
 .help-kicker{font-size:.8rem!important;font-weight:700;letter-spacing:.08em;color:#F6B48C!important;opacity:1!important;margin:0 0 6px!important}
 .help-card .help-lead{font-size:1rem;font-weight:500;opacity:1;line-height:1.75;margin-top:10px}
+
+/* ── 留言牆（2026-12-21 改版：留言板在上、寫留言的便利貼在下） ── */
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wall{background-color:var(--bg);background-image:radial-gradient(rgba(120,100,70,.14) 1px,transparent 1.3px);background-size:22px 22px;padding:48px 0 110px}
+.wall .board{background:none;padding:30px 8px 8px}
+.wall-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 40px;flex-wrap:wrap}
+.wall-intro{max-width:620px;color:var(--sub);font-size:1.02rem;line-height:1.9}
+.wall-jump{display:flex;gap:12px;flex-wrap:wrap}
+.board-count{color:var(--mute);font-size:.9rem;margin-top:28px;text-align:right}
+.wall .board-sec{margin:0}
+.wall-bottom{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:56px 64px;margin-top:80px;padding-top:12px;scroll-margin-top:100px}
+.help-card{scroll-margin-top:100px}
+
+/* 寫留言的空白便利貼 */
+.compose{position:relative;width:min(560px,100%);background:#FFF1A6;color:#2A241C;padding:40px 36px 28px;transform:rotate(-1.2deg);
+  box-shadow:0 1px 1px rgba(0,0,0,.06),0 18px 30px -16px rgba(60,40,10,.45);border-bottom-right-radius:30px 10px;display:grid;gap:14px}
+.compose::before{content:"";position:absolute;top:-12px;left:50%;width:120px;height:26px;transform:translateX(-50%) rotate(2deg);background:rgba(255,255,255,.6);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.compose-title{font-size:1.5rem;font-weight:900;letter-spacing:.02em}
+.compose-topic{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.compose-topic label{cursor:pointer}
+.compose-topic input{position:absolute;opacity:0;pointer-events:none}
+.compose-topic span{display:inline-block;font-size:.82rem;font-weight:500;padding:3px 10px;border:1px solid rgba(60,50,30,.28);border-radius:2px;color:#5A5040}
+.compose-topic input:checked+span{background:#2A241C;color:#FFF1A6;border-color:#2A241C}
+.compose-topic input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.compose textarea{width:100%;border:0;background:transparent;resize:vertical;min-height:200px;font:inherit;font-size:1.08rem;color:#2A241C;
+  line-height:32px;padding:0 2px;background-image:repeating-linear-gradient(transparent 0 31px,rgba(120,95,40,.22) 31px 32px);background-attachment:local}
+.compose textarea::placeholder,.compose input::placeholder{color:#8A7D5E}
+.compose textarea:focus,.compose input:focus{outline:none}
+.compose:focus-within{box-shadow:0 1px 1px rgba(0,0,0,.06),0 22px 36px -16px rgba(60,40,10,.5),0 0 0 2px var(--accent)}
+.compose .fb-count{justify-self:end;font-size:.78rem;color:#8A7D5E;margin-top:-8px}
+.compose-sign{display:flex;align-items:center;gap:8px;justify-self:end;width:min(260px,100%);font-weight:700}
+.compose-sign input,.compose-line input{flex:1;width:100%;border:0;border-bottom:1px solid rgba(60,50,30,.35);background:transparent;font:inherit;color:#2A241C;padding:4px 2px}
+.compose-more{font-size:.9rem;color:#5A5040}
+.compose-more summary{cursor:pointer;width:max-content}
+.compose-more[open] summary{margin-bottom:10px}
+.compose-more .compose-line{display:block;margin-bottom:10px}
+.compose .fb-check{color:#5A5040;font-size:.9rem}
+.compose-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:4px}
+.compose .fb-msg{color:#5A5040;font-size:.92rem}
+.compose .fb-msg.err{color:#B8461A}
+.compose-foot{font-size:.8rem;color:#7A6E55;border-top:1px dashed rgba(60,50,30,.25);padding-top:12px}
+.compose-foot a{color:inherit}
+
+/* 匿名談話管道：釘在牆上的卡片 */
+.wall .help-card{width:min(420px,100%);margin:28px 0 0;transform:rotate(1.4deg);position:relative;box-shadow:0 18px 30px -16px rgba(0,0,0,.55)}
+.wall .help-card::before{content:"";position:absolute;top:12px;left:50%;width:16px;height:16px;border-radius:50%;transform:translateX(-50%);
+  background:radial-gradient(circle at 35% 35%,#F08A55,#B8461A 70%);box-shadow:0 3px 5px rgba(0,0,0,.4)}
+.wall .help-card .help-kicker{margin-top:14px!important}
+@media (max-width:640px){
+  .wall{padding-top:32px}
+  .compose{padding:34px 22px 22px;transform:rotate(-.6deg)}
+  .wall .help-card{transform:none;margin-top:0}
+  .wall-bottom{margin-top:56px}
+  .board-count{text-align:left}
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wall{background-image:radial-gradient(rgba(255,240,220,.08) 1px,transparent 1.3px)}}
