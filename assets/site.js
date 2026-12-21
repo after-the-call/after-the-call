@@ -215,9 +215,11 @@
       return boardP}
     const hash=s=>{let h=0;for(const ch of s)h=(h*31+ch.codePointAt(0))|0;return Math.abs(h)};
     const anon=n=>!n||/^（?匿名）?$/.test(n);
-    function note(o,opt){opt=opt||{};const h=hash(o.message+o.date);
+    function note(o,opt){opt=opt||{};const h=hash(o.message+o.date),bit=(n,m)=>Math.floor(h/n)%m;
       const ep=(o.from&&o.from!=='feedback'&&opt.showEp)?episodes.find(e=>e.id===o.from):null;
-      return `<article class="note c${h%4}" style="--tilt:${(h%5)-2}deg">
+      const len=[...o.message].length,size=len<=24?'lg':len<=70?'md':'sm';
+      const st=`--tilt:${(bit(1,17)-8)/2}deg;--w:${80+bit(7,5)*5}%;--dx:${bit(11,9)*4-16}px;--dy:${bit(13,6)*5}px;--rt:${(bit(17,9)-4)*1.5}deg`;
+      return `<article class="note c${bit(3,5)} pin${bit(5,4)} ${size}" style="${st}">
         <p class="note-text">${esc(o.message)}</p>
         <p class="note-meta"><span class="who">${anon(o.name)?'匿名':esc(o.name)}</span>${o.mine?'<span>剛剛貼上</span>':o.date?`<span>${esc(o.date.slice(0,10))}</span>`:''}</p>
         ${o.topic&&opt.showTopic?`<span class="note-tag">${esc(o.topic)}</span>`:''}${ep?`<a class="note-tag ep" href="episode.html#${esc(ep.id)}">${esc(ep.no||'單集')} 留言</a>`:''}
