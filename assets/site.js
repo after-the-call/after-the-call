@@ -380,7 +380,7 @@
       </div></div>
       <section class="wrap ep-comments" aria-labelledby="epc-h">
         <div class="board-head"><h2 id="epc-h">聽眾留言</h2><p class="board-sub">聽完這一集，有什麼想說的？可以匿名，也可以留下稱呼，團隊會回覆你。</p></div>
-        <p class="epc-help">想聊這一集以外的事，歡迎到<a href="feedback.html">留言板</a>。需要有人幫忙，請打 <a href="tel:1925">1925</a> 安心專線<span data-help-wrap hidden>，或透過<a data-help-site href="#" target="_blank" rel="noopener">支援網站</a></span>。</p>
+        <p class="epc-help">想聊這一集以外的事，歡迎到<a href="feedback.html">留言板</a>。想找個懂第一線的人聊聊，可以透過<a data-help-site href="#" target="_blank" rel="noopener">學會的匿名談話管道</a>；急的時候請打 <a href="tel:1925">1925</a>。</p>
         <form class="fb-form epc-form" novalidate>
           <label class="fb-field"><span>想說的話 <em>必填</em></span><textarea name="message" rows="4" maxlength="1000" required placeholder="寫多寫少都可以。"></textarea><small class="fb-count" aria-live="polite">0 / 1000</small></label>
           <div class="epc-row"><label class="fb-field"><span>怎麼稱呼你 <em class="opt">選填</em></span><input name="name" type="text" maxlength="30" placeholder="不填就是匿名" autocomplete="nickname"></label>
