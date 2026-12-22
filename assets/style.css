@@ -633,3 +633,13 @@ figcaption{font-size:.85rem;color:var(--mute);margin-top:8px}
 .site-foot{background:#F3F8FC;border-top:6px solid #F2C94C}
 .wall{background-color:#FFFEFA}
 .sec-head h2,.pod .sec-head h2{background:linear-gradient(transparent 62%,#FBE68A 62%);display:inline;padding:0 2px}
+/* 2026-12-22 調暗：同樣的白底黃藍版，降低亮度與彩度 */
+:root:not([data-theme="dark"]){--bg:#F3EFE6;--surface:#FBF9F4;--line:#E0D9C8;--deep:#DDE6EB;--accent:#2E6A92;--ink:#1F2A33;--sub:#4D5862}
+.pod{background:#DDE6EB}
+.quote{background:#ECE1BC}
+.help-card{background:#FBF9F4;border:1px solid #D3DCE2;border-top:6px solid #D9B44A}
+.site-foot{background:#E2E8EB;border-top:6px solid #D9B44A}
+.wall{background-color:#F3EFE6}
+.sec-head h2,.pod .sec-head h2{background:linear-gradient(transparent 62%,#EAD27F 62%)}
+.compose{background:#F6EAB4}
+.note.c0{--paper:#F3E3A2}.note.c1{--paper:#E9DCCB}.note.c2{--paper:#D9E3E8}.note.c3{--paper:#E8D3A0}.note.c4{--paper:#F1ECDD}
