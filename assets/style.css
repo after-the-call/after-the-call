@@ -605,3 +605,9 @@ figcaption{font-size:.85rem;color:var(--mute);margin-top:8px}
 .board-tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .board-tabs button[aria-pressed="true"] span{color:inherit;opacity:.7}
 .board-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.help-wide{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 56px;padding:44px 48px;margin:0}
+.help-wide .help-points{margin-top:0;padding-top:0;border-top:0}
+.help-wide h2{font-size:1.5rem}
+.help-tel{margin-top:18px!important;font-size:.9rem!important}
+.help-tel a{color:#F6B48C;font-weight:900;font-size:1.1rem;text-decoration:none}
+@media (max-width:860px){.help-wide{grid-template-columns:minmax(0,1fr);padding:32px 24px}.help-wide .help-points{border-top:1px solid rgba(255,255,255,.15);padding-top:16px}}
