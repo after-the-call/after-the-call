@@ -18,10 +18,10 @@
       <circle class="i-glow" cx="70" cy="86" r="44" fill="#F5B85C"/>
       <g class="i-house">
         <path d="M8 114c30-4 92-4 124 0" stroke="#C9BFB0" stroke-width="5" stroke-linecap="round" fill="none"/>
-        <path d="M37 64h66v48H37z" fill="#264868"/>
-        <path d="M27 67 70 31l43 36" fill="#1D3A55"/>
+        <path d="M37 64h66v48H37z" fill="#26333F"/>
+        <path d="M27 67 70 31l43 36" fill="#1D2834"/>
         <rect class="i-win" x="59" y="80" width="22" height="18" rx="3"/>
-        <circle cx="115" cy="30" r="8" fill="#F2C94C"/>
+        <circle cx="115" cy="30" r="8" fill="#D2622A"/>
       </g></svg><div class="i-name">出勤之後</div><div class="i-sub">收隊了，回來坐一下</div></div>`;
     document.body.append(el);document.body.style.overflow='hidden';
     let done=false;
@@ -34,7 +34,7 @@
   document.querySelectorAll('img').forEach(i=>{if(i.complete&&i.getAttribute('src')&&!i.naturalWidth)i.classList.add('broken')});
 
   /* ── 頁首與頁尾 ── */
-  const logo='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 33c10-1.5 22-1.5 32 0" stroke="#C9BFB0" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M10 19h20v13H10z" fill="#264868"/><path d="M7 20 20 9l13 11" fill="#1D3A55"/><rect x="17" y="23" width="6" height="5" rx="1" fill="#F5B85C"/><circle cx="33" cy="9" r="3" fill="#F2C94C"/></svg>';
+  const logo='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 33c10-1.5 22-1.5 32 0" stroke="#C9BFB0" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M10 19h20v13H10z" fill="#26333F"/><path d="M7 20 20 9l13 11" fill="#1D2834"/><rect x="17" y="23" width="6" height="5" rx="1" fill="#F5B85C"/><circle cx="33" cy="9" r="3" fill="#D2622A"/></svg>';
   const links=[['home',HOME,'首頁'],['notices','notices.html','公告'],['podcast','podcast.html','Podcast'],['updates','updates.html','最新動態'],['about','about.html','關於計畫'],['feedback','feedback.html','留言板']];
   const cur=page==='episode'?'podcast':page==='notice'?'notices':page==='update'?'updates':page;
   const head=document.createElement('header');head.className='site-head';
