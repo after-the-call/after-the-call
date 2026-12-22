@@ -45,7 +45,7 @@
   foot.innerHTML=`<div class="wrap">
     <div><b>出勤之後</b><p>警察、消防與救護人員的心理健康計畫。謝謝你今天也出勤了。</p></div>
     <div><h4>網站導覽</h4><ul>${links.map(([k,h,t])=>`<li><a href="${h}">${t}</a></li>`).join('')}</ul></div>
-    <div><h4>需要聊聊</h4><ul><li>1925 安心專線（24 小時）</li><li>1995 生命線</li><li>1980 張老師專線</li></ul></div>
+    <div><h4>需要聊聊</h4><ul><li>1925 安心專線（24 小時）</li></ul></div>
     <div class="base"><span>© ${new Date().getFullYear()} 出勤之後 After the Call</span><span>部分照片來自 Unsplash</span></div></div>`;
   document.body.append(foot);
 
