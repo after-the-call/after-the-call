@@ -2,16 +2,16 @@
    版面：照片帶頭、資訊清楚。米白底、深墨字、一個暖橘色只用在行動按鈕，深藍灰用在 Podcast 區塊與頁尾。
    字體全站只用思源黑體，靠字重和大小拉開層級。 */
 :root{
-  --bg:#FCF6E6;
+  --bg:#FDF6DE;
   --surface:#FFFFFF;
   --ink:#1F1B17;
   --sub:#5C554D;
   --mute:#8C847A;
-  --line:#EDE0BF;
+  --line:#EEDFB4;
   --accent:#D2622A;      /* 行動按鈕、重點 */
   --accent-ink:#FFFFFF;
-  --deep:#FBE8B4;        /* Podcast 區塊、頁尾 */
-  --deep-2:#F7DC93;
+  --deep:#FDF6DE;        /* Podcast 區塊、頁尾 */
+  --deep-2:#F9EDC6;
   --on-deep:#1F1B17;
   --font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
   --max:1160px;
@@ -617,11 +617,12 @@ figcaption{font-size:.85rem;color:var(--mute);margin-top:8px}
 .wall .help-card{box-shadow:0 18px 30px -18px rgba(90,60,30,.4)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--deep:#2A221B;--deep-2:#342A21;--on-deep:#F4EFE7}}
 
-/* 2026-12-22 蛋黃＋暖橘主色調 */
-.quote{background:#F7D46B;padding-block:96px 90px;margin-bottom:-10px}
+/* 2026-12-22 整體淡黃、暖橘點綴 */
+.pod{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.quote{background:transparent;padding-block:100px 40px}
 .quote blockquote::before{background:#D2622A}
-.quote p{color:#5A4520}
-.site-foot{background:#F6DFA0}
-.help-card{background:#FBE8B4;color:var(--ink);border-top:5px solid #D2622A}
-.wall .help-card{box-shadow:0 18px 30px -18px rgba(120,70,20,.35)}
-.hero .eyebrow,.page-banner .eyebrow{color:#F7D46B}
+.site-foot{background:#FAEFCB;border-top:4px solid #D2622A}
+.help-card{background:#FFFBEB;color:var(--ink);border:1px solid var(--line);border-top:5px solid #D2622A}
+.wall .help-card{box-shadow:0 18px 30px -18px rgba(120,70,20,.3)}
+.ep-hero{border-bottom:1px solid var(--line)}
+.hero .eyebrow,.page-banner .eyebrow{color:#F6B48A}
