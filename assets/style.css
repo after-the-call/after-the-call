@@ -4,9 +4,9 @@
 :root{
   --bg:#FDF6DE;
   --surface:#FFFFFF;
-  --ink:#1F1B17;
-  --sub:#5C554D;
-  --mute:#8C847A;
+  --ink:#1E3246;
+  --sub:#4B5B6C;
+  --mute:#86909C;
   --line:#EEDFB4;
   --accent:#D2622A;      /* 行動按鈕、重點 */
   --accent-ink:#FFFFFF;
@@ -485,7 +485,7 @@ figcaption{font-size:.85rem;color:var(--mute);margin-top:8px}
 .board-empty{color:var(--mute);column-span:all;padding:24px 0}
 .note{--paper:#F9DE8B;break-inside:avoid;display:inline-block;width:var(--w,100%);margin:var(--dy,0) 0 38px;position:relative;
   left:calc(50% - var(--w,100%) / 2 + var(--dx,0px));
-  background:var(--paper);color:#2A241C;padding:28px 22px 20px;transform:rotate(var(--tilt,0deg));
+  background:var(--paper);color:#1E3246;padding:28px 22px 20px;transform:rotate(var(--tilt,0deg));
   box-shadow:0 1px 1px rgba(0,0,0,.06),0 12px 20px -12px rgba(60,40,10,.42);border-bottom-right-radius:22px 8px;transition:transform .25s ease}
 .note:hover{transform:rotate(0deg) scale(1.03);z-index:2}
 .note.c1{--paper:#F8D3B5}
@@ -505,7 +505,7 @@ figcaption{font-size:.85rem;color:var(--mute);margin-top:8px}
 .note.md .note-text{font-size:1.06rem}
 .note.sm .note-text{font-size:.96rem}
 .note-meta{display:flex;justify-content:space-between;gap:10px;margin-top:14px;font-size:.82rem;color:#6B6152}
-.note-meta .who{font-weight:700;color:#3B342A}
+.note-meta .who{font-weight:700;color:#2B3F55}
 .note-meta .who::before{content:"— "}
 .note-tag{display:inline-block;margin-top:10px;font-size:.75rem;font-weight:700;color:#6B6152;border:1px solid rgba(60,50,30,.25);border-radius:2px;padding:1px 8px}
 .note-tag+.note-tag{margin-left:6px}
@@ -514,7 +514,7 @@ figcaption{font-size:.85rem;color:var(--mute);margin-top:8px}
 .note-reply{position:relative;margin:18px -34px -38px 26px;background:#FFFDF8;padding:12px 16px 14px;font-size:.92rem;
   transform:rotate(var(--rt,2deg));box-shadow:0 8px 16px -10px rgba(60,40,10,.45);border-top:3px solid var(--accent)}
 .note-reply b{display:block;font-size:.78rem;color:#9A4414;margin-bottom:2px}
-.note-reply p{white-space:pre-wrap;word-break:break-word;color:#2A241C}
+.note-reply p{white-space:pre-wrap;word-break:break-word;color:#1E3246}
 .note:has(.note-reply){margin-bottom:62px}
 .board-more{text-align:center}
 .board-more .btn[hidden]{display:none}
@@ -554,7 +554,7 @@ figcaption{font-size:.85rem;color:var(--mute);margin-top:8px}
 .help-card{scroll-margin-top:100px}
 
 /* 寫留言的空白便利貼 */
-.compose{position:relative;width:min(560px,100%);background:#F9DE8B;color:#2A241C;padding:40px 36px 28px;transform:rotate(-1.2deg);
+.compose{position:relative;width:min(560px,100%);background:#F9DE8B;color:#1E3246;padding:40px 36px 28px;transform:rotate(-1.2deg);
   box-shadow:0 1px 1px rgba(0,0,0,.06),0 18px 30px -16px rgba(60,40,10,.45);border-bottom-right-radius:30px 10px;display:grid;gap:14px}
 .compose::before{content:"";position:absolute;top:-12px;left:50%;width:120px;height:26px;transform:translateX(-50%) rotate(2deg);background:rgba(255,255,255,.6);box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .compose-title{font-size:1.5rem;font-weight:900;letter-spacing:.02em}
@@ -562,16 +562,16 @@ figcaption{font-size:.85rem;color:var(--mute);margin-top:8px}
 .compose-topic label{cursor:pointer}
 .compose-topic input{position:absolute;opacity:0;pointer-events:none}
 .compose-topic span{display:inline-block;font-size:.82rem;font-weight:500;padding:3px 10px;border:1px solid rgba(60,50,30,.28);border-radius:2px;color:#5A5040}
-.compose-topic input:checked+span{background:#2A241C;color:#F9DE8B;border-color:#2A241C}
+.compose-topic input:checked+span{background:#1E3246;color:#F9DE8B;border-color:#1E3246}
 .compose-topic input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
-.compose textarea{width:100%;border:0;background:transparent;resize:vertical;min-height:200px;font:inherit;font-size:1.08rem;color:#2A241C;
+.compose textarea{width:100%;border:0;background:transparent;resize:vertical;min-height:200px;font:inherit;font-size:1.08rem;color:#1E3246;
   line-height:32px;padding:0 2px;background-image:repeating-linear-gradient(transparent 0 31px,rgba(120,95,40,.22) 31px 32px);background-attachment:local}
 .compose textarea::placeholder,.compose input::placeholder{color:#8A7D5E}
 .compose textarea:focus,.compose input:focus{outline:none}
 .compose:focus-within{box-shadow:0 1px 1px rgba(0,0,0,.06),0 22px 36px -16px rgba(60,40,10,.5),0 0 0 2px var(--accent)}
 .compose .fb-count{justify-self:end;font-size:.78rem;color:#8A7D5E;margin-top:-8px}
 .compose-sign{display:flex;align-items:center;gap:8px;justify-self:end;width:min(260px,100%);font-weight:700}
-.compose-sign input,.compose-line input{flex:1;width:100%;border:0;border-bottom:1px solid rgba(60,50,30,.35);background:transparent;font:inherit;color:#2A241C;padding:4px 2px}
+.compose-sign input,.compose-line input{flex:1;width:100%;border:0;border-bottom:1px solid rgba(60,50,30,.35);background:transparent;font:inherit;color:#1E3246;padding:4px 2px}
 .compose-more{font-size:.9rem;color:#5A5040}
 .compose-more summary{cursor:pointer;width:max-content}
 .compose-more[open] summary{margin-bottom:10px}
@@ -617,12 +617,21 @@ figcaption{font-size:.85rem;color:var(--mute);margin-top:8px}
 .wall .help-card{box-shadow:0 18px 30px -18px rgba(90,60,30,.4)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--deep:#2A221B;--deep-2:#342A21;--on-deep:#F4EFE7}}
 
-/* 2026-12-22 整體淡黃、暖橘點綴 */
+/* 2026-12-22 淡黃只當背景、暖橘多一點、文字深藍 */
 .pod{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .quote{background:transparent;padding-block:100px 40px}
+.quote blockquote{color:#C2551F}
 .quote blockquote::before{background:#D2622A}
-.site-foot{background:#FAEFCB;border-top:4px solid #D2622A}
-.help-card{background:#FFFBEB;color:var(--ink);border:1px solid var(--line);border-top:5px solid #D2622A}
+.sec-head h2::after,.intro-row h2::after{content:"";display:block;width:44px;height:4px;background:#D2622A;margin-top:14px;border-radius:2px}
+.facts b{color:#D2622A}
+.site-foot{background:#D2622A;color:rgba(255,255,255,.9);border-top:0}
+.site-foot b,.site-foot h4,.site-foot a{color:#fff}
+.site-foot a:hover{color:#FDF6DE}
+.site-foot .base{border-top-color:rgba(255,255,255,.3)}
+.help-card{background:#FFFFFF;color:var(--ink);border:1px solid var(--line);border-top:6px solid #D2622A}
+.help-card h2{color:var(--ink)}
 .wall .help-card{box-shadow:0 18px 30px -18px rgba(120,70,20,.3)}
 .ep-hero{border-bottom:1px solid var(--line)}
 .hero .eyebrow,.page-banner .eyebrow{color:#F6B48A}
+.note.c0{--paper:#FBD5BC}.note.c1{--paper:#FFE7D2}.note.c2{--paper:#FFFDF6}.note.c3{--paper:#F8C49A}.note.c4{--paper:#FBE3A6}
+.compose{background:#FFFDF6}
