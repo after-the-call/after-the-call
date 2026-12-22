@@ -612,6 +612,6 @@ figcaption{font-size:.85rem;color:var(--mute);margin-top:8px}
 .help-tel a{color:#F6B48C;font-weight:900;font-size:1.1rem;text-decoration:none}
 @media (max-width:860px){.help-wide{grid-template-columns:minmax(0,1fr);padding:32px 24px}.help-wide .help-points{border-top:1px solid rgba(255,255,255,.15);padding-top:16px}}
 
-/* 2026-12-22 背景改淡黃（其餘維持原本） */
-:root:not([data-theme="dark"]){--bg:#FFFAE8}
-.wall{background-color:#FFFAE8}
+/* 2026-12-22 背景改淡橘（其餘維持原本） */
+:root:not([data-theme="dark"]){--bg:#FFF5EC}
+.wall{background-color:#FFF5EC}
