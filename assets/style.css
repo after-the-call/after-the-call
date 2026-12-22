@@ -669,3 +669,31 @@ figcaption{font-size:.85rem;color:var(--mute);margin-top:8px}
 .hero .eyebrow,.page-banner .eyebrow{color:#F6C978}
 .pod .feature .btn.ghost{color:#FCF4DA;box-shadow:inset 0 0 0 1.5px rgba(252,244,218,.8)}.pod .feature .btn.ghost:hover{background:rgba(252,244,218,.1)}
 .pod .feature h3,.pod .feature h2{color:#FCF4DA}
+
+/* 2026-12-22 14:00 三色定版：白底、淺黃＋橘為主視覺、深藍只當字色 */
+:root:not([data-theme="dark"]){--bg:#FFFFFF;--surface:#FFFFFF;--line:#F1E3B0;--ink:#1D2A3A;--sub:#1D2A3A;--mute:#1D2A3A;
+  --accent:#D2622A;--accent-ink:#FFFFFF;--deep:#FFF3C4;--deep-2:#FFF3C4;--on-deep:#1D2A3A}
+:root:not([data-theme="dark"]) body{color:#1D2A3A}
+.wall{background-color:#FFFFFF}
+.pod{background:#FFF3C4;color:#1D2A3A}
+.pod .eyebrow,.pod-card .no,.ep-hero .no,.bp-msg,.pl-msg{color:#D2622A}
+.feature .meta,.feature .sum,.ep-hero .back,.ep-hero .show,.bp-bar,.seek{color:#1D2A3A}
+.pod-list{border-top-color:#F1E3B0}
+.bp-ctrls button,.ctrls button{border-color:#D2622A;color:#1D2A3A}
+.pod .feature .btn.ghost{color:#1D2A3A;box-shadow:inset 0 0 0 1.5px #1D2A3A}
+.pod .feature h3,.pod .feature h2{color:#1D2A3A}
+.sec-head h2,.pod .sec-head h2{background:linear-gradient(transparent 62%,#FFE08A 62%)}
+.quote{background:#FFF3C4}
+.quote blockquote{color:#1D2A3A}
+.site-foot{background:#FFF3C4;color:#1D2A3A;border-top:6px solid #D2622A}
+.site-foot b,.site-foot h4,.site-foot a{color:#1D2A3A}
+.site-foot a:hover{color:#D2622A}
+.site-foot .base{border-top-color:#F1E3B0}
+.help-card{background:#FFF3C4;color:#1D2A3A;border:0;border-top:6px solid #D2622A}
+.help-card h2,.help-card p,.help-points li{color:#1D2A3A}
+.help-kicker,.help-points b,.help-tel a{color:#D2622A!important}
+.help-points{border-top-color:#F1E3B0!important}
+.wall .help-card{box-shadow:0 18px 30px -18px rgba(29,42,58,.25)}
+.compose{background:#FFF3C4}
+.note.c0{--paper:#FFF3C4}.note.c1{--paper:#FFE3CC}.note.c2{--paper:#FFEBA0}.note.c3{--paper:#FBD0AE}.note.c4{--paper:#FFF8DC}
+.quote{background:#FFFFFF}
