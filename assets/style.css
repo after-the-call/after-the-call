@@ -2,16 +2,16 @@
    版面：照片帶頭、資訊清楚。米白底、深墨字、一個暖橘色只用在行動按鈕，深藍灰用在 Podcast 區塊與頁尾。
    字體全站只用思源黑體，靠字重和大小拉開層級。 */
 :root{
-  --bg:#F8F5F0;
+  --bg:#FCF6E6;
   --surface:#FFFFFF;
   --ink:#1F1B17;
   --sub:#5C554D;
   --mute:#8C847A;
-  --line:#E5DED3;
+  --line:#EDE0BF;
   --accent:#D2622A;      /* 行動按鈕、重點 */
   --accent-ink:#FFFFFF;
-  --deep:#F1E4D3;        /* Podcast 區塊、頁尾 */
-  --deep-2:#E9D8C2;
+  --deep:#FBE8B4;        /* Podcast 區塊、頁尾 */
+  --deep-2:#F7DC93;
   --on-deep:#1F1B17;
   --font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
   --max:1160px;
@@ -483,15 +483,15 @@ figcaption{font-size:.85rem;color:var(--mute);margin-top:8px}
 .board{column-width:240px;column-gap:34px;padding:26px 8px 8px;
   background-image:radial-gradient(rgba(120,100,70,.13) 1px,transparent 1.2px);background-size:22px 22px}
 .board-empty{color:var(--mute);column-span:all;padding:24px 0}
-.note{--paper:#FFF1A6;break-inside:avoid;display:inline-block;width:var(--w,100%);margin:var(--dy,0) 0 38px;position:relative;
+.note{--paper:#F9DE8B;break-inside:avoid;display:inline-block;width:var(--w,100%);margin:var(--dy,0) 0 38px;position:relative;
   left:calc(50% - var(--w,100%) / 2 + var(--dx,0px));
   background:var(--paper);color:#2A241C;padding:28px 22px 20px;transform:rotate(var(--tilt,0deg));
   box-shadow:0 1px 1px rgba(0,0,0,.06),0 12px 20px -12px rgba(60,40,10,.42);border-bottom-right-radius:22px 8px;transition:transform .25s ease}
 .note:hover{transform:rotate(0deg) scale(1.03);z-index:2}
-.note.c1{--paper:#FFD7C2}
-.note.c2{--paper:#D4E9F4}
-.note.c3{--paper:#DCEFD2}
-.note.c4{--paper:#E8DDF3}
+.note.c1{--paper:#F8D3B5}
+.note.c2{--paper:#FFF3D1}
+.note.c3{--paper:#F5C796}
+.note.c4{--paper:#FCEBB8}
 /* 不同的貼法：中間膠帶、左上斜膠帶、右上斜膠帶、圖釘 */
 .note::before{content:"";position:absolute;background:rgba(255,255,255,.55);box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .note.pin0::before{top:-10px;left:50%;width:86px;height:22px;transform:translateX(-50%) rotate(-3deg)}
@@ -554,7 +554,7 @@ figcaption{font-size:.85rem;color:var(--mute);margin-top:8px}
 .help-card{scroll-margin-top:100px}
 
 /* 寫留言的空白便利貼 */
-.compose{position:relative;width:min(560px,100%);background:#FFF1A6;color:#2A241C;padding:40px 36px 28px;transform:rotate(-1.2deg);
+.compose{position:relative;width:min(560px,100%);background:#F9DE8B;color:#2A241C;padding:40px 36px 28px;transform:rotate(-1.2deg);
   box-shadow:0 1px 1px rgba(0,0,0,.06),0 18px 30px -16px rgba(60,40,10,.45);border-bottom-right-radius:30px 10px;display:grid;gap:14px}
 .compose::before{content:"";position:absolute;top:-12px;left:50%;width:120px;height:26px;transform:translateX(-50%) rotate(2deg);background:rgba(255,255,255,.6);box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .compose-title{font-size:1.5rem;font-weight:900;letter-spacing:.02em}
@@ -562,7 +562,7 @@ figcaption{font-size:.85rem;color:var(--mute);margin-top:8px}
 .compose-topic label{cursor:pointer}
 .compose-topic input{position:absolute;opacity:0;pointer-events:none}
 .compose-topic span{display:inline-block;font-size:.82rem;font-weight:500;padding:3px 10px;border:1px solid rgba(60,50,30,.28);border-radius:2px;color:#5A5040}
-.compose-topic input:checked+span{background:#2A241C;color:#FFF1A6;border-color:#2A241C}
+.compose-topic input:checked+span{background:#2A241C;color:#F9DE8B;border-color:#2A241C}
 .compose-topic input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
 .compose textarea{width:100%;border:0;background:transparent;resize:vertical;min-height:200px;font:inherit;font-size:1.08rem;color:#2A241C;
   line-height:32px;padding:0 2px;background-image:repeating-linear-gradient(transparent 0 31px,rgba(120,95,40,.22) 31px 32px);background-attachment:local}
@@ -616,3 +616,12 @@ figcaption{font-size:.85rem;color:var(--mute);margin-top:8px}
 .help-card h2{color:var(--on-deep)}
 .wall .help-card{box-shadow:0 18px 30px -18px rgba(90,60,30,.4)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--deep:#2A221B;--deep-2:#342A21;--on-deep:#F4EFE7}}
+
+/* 2026-12-22 蛋黃＋暖橘主色調 */
+.quote{background:#F7D46B;padding-block:96px 90px;margin-bottom:-10px}
+.quote blockquote::before{background:#D2622A}
+.quote p{color:#5A4520}
+.site-foot{background:#F6DFA0}
+.help-card{background:#FBE8B4;color:var(--ink);border-top:5px solid #D2622A}
+.wall .help-card{box-shadow:0 18px 30px -18px rgba(120,70,20,.35)}
+.hero .eyebrow,.page-banner .eyebrow{color:#F7D46B}
