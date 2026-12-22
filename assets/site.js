@@ -225,11 +225,18 @@
         ${o.topic&&opt.showTopic?`<span class="note-tag">${esc(o.topic)}</span>`:''}${ep?`<a class="note-tag ep" href="episode.html#${esc(ep.id)}">${esc(ep.no||'單集')} 留言</a>`:''}
         ${o.reply?`<div class="note-reply"><b>團隊回覆</b><p>${esc(o.reply)}</p></div>`:''}</article>`}
     function board(el,filter,opt){
-      const more=opt.more,per=opt.per||24;let shown=per,list=[];
-      const draw=()=>{if(!list.length){el.innerHTML=`<p class="board-empty">${opt.empty||'還沒有留言。'}</p>`;if(more)more.hidden=true;return}
-        el.innerHTML=list.slice(0,shown).map(o=>note(o,opt)).join('');if(more)more.hidden=shown>=list.length;if(opt.count)opt.count.textContent=list.length+' 張便利貼'};
+      const more=opt.more,per=opt.per||24,tabs=opt.tabs;let shown=per,base=[],list=[],topic='';
+      const drawTabs=()=>{if(!tabs)return;const ts=[...new Set(base.map(o=>o.topic).filter(Boolean))];
+        tabs.hidden=ts.length<2;
+        tabs.innerHTML=[['','全部',base.length]].concat(ts.map(t=>[t,t,base.filter(o=>o.topic===t).length])).map(([v,n,c])=>`<button type="button" data-t="${esc(v)}" aria-pressed="${v===topic}">${esc(n)}<span>${c}</span></button>`).join('')};
+      const draw=()=>{list=topic?base.filter(o=>o.topic===topic):base;drawTabs();
+        if(!list.length){el.innerHTML=`<p class="board-empty">${opt.empty||'還沒有留言。'}</p>`;if(more)more.hidden=true;if(opt.count)opt.count.textContent='';return}
+        el.innerHTML=list.slice(0,shown).map(o=>note(o,opt)).join('');
+        if(more){more.hidden=shown>=list.length;more.textContent='看更多留言（還有 '+(list.length-shown)+' 張）'}
+        if(opt.count)opt.count.textContent=list.length>shown?`共 ${list.length} 張，先顯示最新 ${shown} 張`:`共 ${list.length} 張便利貼`};
       if(more)more.addEventListener('click',()=>{shown+=per;draw()});
-      const run=()=>load().then(all=>{list=all.filter(filter);draw()}).catch(()=>{el.innerHTML='<p class="board-empty">留言暫時讀不到，請稍後重新整理。</p>'});
+      if(tabs)tabs.addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(!t)return;topic=t.dataset.t;shown=per;draw()});
+      const run=()=>load().then(all=>{base=all.filter(filter);draw()}).catch(()=>{el.innerHTML='<p class="board-empty">留言暫時讀不到，請稍後重新整理。</p>'});
       run();return ()=>{boardP=null;run()}}
     async function send(f){const c=await cfgP;if(!c.form_id)throw new Error('cfg');
       const fd=new URLSearchParams(),en=c.entry||{};const put=(k,v)=>{if(en[k])fd.append('entry.'+en[k],v)};
@@ -259,7 +266,7 @@
   /* 聽眾回饋頁：表單＋便利貼留言板 */
   (function(){
     const el=$('#board');if(!el)return;
-    const refresh=FB.board(el,o=>!o.from||o.from==='feedback',{more:$('#board-more'),count:$('#board-count'),showTopic:true,empty:'還沒有人留言，你可以貼第一張。'});
+    const refresh=FB.board(el,o=>!o.from||o.from==='feedback',{more:$('#board-more'),count:$('#board-count'),tabs:$('#board-tabs'),per:12,showTopic:true,empty:'還沒有人留言，你可以貼第一張。'});
     const form=$('#fb-form');if(form)FB.bindForm(form,()=>'feedback',()=>{refresh();setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),1200)});
     document.querySelectorAll('.wall-jump a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=$(a.getAttribute('href'));t.scrollIntoView({behavior:'smooth',block:'start'});if(a.getAttribute('href')==='#write')setTimeout(()=>t.querySelector('textarea').focus({preventScroll:true}),600)}));
   })();
